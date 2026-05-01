@@ -1,0 +1,2 @@
+/* 引入 react-vant 默认样式，确保 Swiper 可见 */
+@import url('https://cdn.jsdelivr.net/npm/react-vant/lib/index.css');

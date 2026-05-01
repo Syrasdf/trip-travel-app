@@ -1,0 +1,235 @@
+/* Home Page 基础布局 */
+.homeContainer {
+  padding-bottom: 80px;
+  background: #f5f7fb;
+}
+
+/* 顶部轮播容器的外边距由子组件控制 */
+
+/* 搜索区 */
+.searchWrap {
+  padding: 10px 16px 0;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e6efff;
+  flex: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.searchBar:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.searchIpt {
+  appearance: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  flex: 1;
+  font-size: 15px;
+  background: transparent;
+  color: #1f2329;
+}
+
+/* 左侧AI图标 */
+.aiIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4285f4;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>') center/contain no-repeat;
+}
+
+/* 右侧搜索按钮 */
+.searchBtn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 999px;
+  background: #4285f4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-size: 14px;
+  color: white;
+}
+
+.searchBtn:hover {
+  background: #3367d6;
+}
+
+/* 外部定位图标按钮 */
+.locIconBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.locIconBtn:hover {
+  transform: translateY(-1px);
+}
+
+.locIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f0f4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.locIconBtn:hover .locIcon {
+  background: #e6efff;
+}
+
+.locIcon::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: #4285f4;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>') center/contain no-repeat;
+}
+
+.locText {
+  font-size: 10px;
+  color: #4285f4;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font-size: 12px;
+  color: #4285f4;
+  background: #f0f4ff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  background: #e6efff;
+  transform: translateY(-1px);
+}
+
+/* 懒加载网格 */
+.gallery {
+  margin: 12px 16px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Section 标题 */
+.sectionTitle {
+  margin: 18px 16px 6px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #273240;
+}
+
+/* 骨架屏覆盖层 */
+.skeleton {
+  position: fixed;
+  inset: 0;
+  background: #f5f7fb;
+  padding: 12px 12px 24px;
+  z-index: 999;
+  overflow: hidden;
+  transition: opacity .35s ease;
+}
+
+.skeleton.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skHero {
+  height: 210px;
+  border-radius: 18px;
+  background: #eceff3;
+  margin-top: 8px;
+}
+
+.skSearch {
+  height: 48px;
+  border-radius: 999px;
+  background: #eceff3;
+  margin: 14px 8px;
+}
+
+.skGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.skCard {
+  height: 150px;
+  border-radius: 16px;
+  background: #eceff3;
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg,
+      rgba(255, 255, 255, 0) 20%,
+      #f6f8fb 50%,
+      rgba(255, 255, 255, 0) 80%);
+  animation: shine 1.4s infinite;
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(100%)
+  }
+}
+
+/* App内容显隐过渡 */
+.app {
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.appReady {
+  opacity: 1;
+}

@@ -1,0 +1,604 @@
+/* 推荐区域整体样式 */
+.recommendSection {
+  padding: 30px 16px 40px 16px;
+  background-color: #f8f9fa;
+  margin-top: 20px;
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+/* 瀑布流容器 */
+.waterfallContainer {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* 瀑布流列 */
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 卡片样式 */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 16px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* 图片容器 */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.cardImage {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  border: none;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .cardImage {
+  transform: scale(1.02);
+}
+
+/* 卡片内容区域 */
+.cardContent {
+  padding: 12px 14px 14px 14px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+/* 卡片底部信息 */
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.authorAvatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 6px;
+  object-fit: cover;
+}
+
+.authorName {
+  font-size: 11px;
+  color: #666;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 80px;
+}
+
+.likeInfo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.heartIcon {
+  width: 14px;
+  height: 14px;
+  color: #ff4757;
+  margin-right: 4px;
+}
+
+.likeCount {
+  font-size: 11px;
+  color: #666;
+  font-weight: 400;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .recommendSection {
+    padding: 16px 12px;
+  }
+
+  .sectionTitle {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .waterfallContainer {
+    gap: 8px;
+  }
+
+  .card {
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .cardContent {
+    padding: 10px 12px 12px 12px;
+  }
+
+  .cardTitle {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .authorAvatar {
+    width: 18px;
+    height: 18px;
+  }
+
+  .authorName {
+    font-size: 10px;
+    max-width: 60px;
+  }
+
+  .heartIcon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .likeCount {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .recommendSection {
+    padding: 12px 8px;
+  }
+
+  .waterfallContainer {
+    gap: 6px;
+  }
+
+  .card {
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .cardTitle {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .cardContent {
+    padding: 8px 10px 10px 10px;
+  }
+}
+
+/* 加载状态和空状态 */
+.loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+  font-size: 14px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+/* 优化视觉效果的微调 */
+.card:active {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
+}
+
+/* 确保图片加载过程中的占位效果 */
+.cardImage[src=""] {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 卡片进入动画 */
+.card {
+  animation: cardFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 懒加载占位符样式 */
+.placeholder {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 16px;
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+.placeholderContent {
+  text-align: center;
+  z-index: 1;
+}
+
+.placeholderText {
+  color: #6c757d;
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* 加载中状态样式 */
+.loadingContainer {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e3e3e3;
+  border-top: 3px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingText {
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .placeholder {
+    min-height: 300px;
+    margin-top: 16px;
+  }
+
+  .placeholderText {
+    font-size: 14px;
+  }
+
+  .loadingContainer {
+    min-height: 240px;
+    padding: 40px 16px;
+  }
+
+  .loadingSpinner {
+    width: 32px;
+    height: 32px;
+    border-width: 2px;
+  }
+
+  .loadingText {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .placeholder {
+    min-height: 250px;
+    border-radius: 12px;
+  }
+
+  .placeholderText {
+    font-size: 13px;
+  }
+
+  .loadingContainer {
+    min-height: 200px;
+    padding: 30px 12px;
+  }
+
+  .loadingSpinner {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* 无限滚动加载更多区域样式 */
+.loadMore {
+  padding: 30px 0;
+  text-align: center;
+}
+
+.loadingIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.loadMoreTrigger {
+  padding: 12px 0;
+  opacity: 0.6;
+}
+
+.triggerText {
+  color: #999;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* 没有更多内容时的样式 */
+.noMoreContent {
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid #eee;
+  margin-top: 20px;
+}
+
+.noMoreText {
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+  position: relative;
+}
+
+.noMoreText::before,
+.noMoreText::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ccc, transparent);
+}
+
+.noMoreText::before {
+  left: -80px;
+}
+
+.noMoreText::after {
+  right: -80px;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .loadMore {
+    padding: 24px 0;
+  }
+
+  .noMoreContent {
+    padding: 30px 0;
+  }
+
+  .noMoreText::before,
+  .noMoreText::after {
+    width: 40px;
+  }
+
+  .noMoreText::before {
+    left: -60px;
+  }
+
+  .noMoreText::after {
+    right: -60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loadMore {
+    padding: 20px 0;
+  }
+
+  .noMoreContent {
+    padding: 24px 0;
+  }
+
+  .noMoreText {
+    font-size: 13px;
+  }
+
+  .noMoreText::before,
+  .noMoreText::after {
+    width: 30px;
+  }
+
+  .noMoreText::before {
+    left: -45px;
+  }
+
+  .noMoreText::after {
+    right: -45px;
+  }
+}
+
+/* 彩色占位符图片样式 */
+.placeholderImage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.placeholderLabel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.placeholderText {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+}
+
+/* 悬停效果 */
+.card:hover .placeholderImage {
+  transform: scale(1.02);
+}
+
+.card:hover .placeholderLabel {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 为占位符添加一些装饰性元素 */
+.placeholderImage::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  right: 15%;
+  bottom: 15%;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* 占位符响应式设计 */
+@media (max-width: 768px) {
+  .placeholderLabel {
+    padding: 6px 12px;
+    border-radius: 16px;
+  }
+
+  .placeholderText {
+    font-size: 13px;
+  }
+
+  .placeholderImage::before {
+    top: 20%;
+    left: 20%;
+    right: 20%;
+    bottom: 20%;
+    border-width: 1.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .placeholderLabel {
+    padding: 5px 10px;
+    border-radius: 14px;
+  }
+
+  .placeholderText {
+    font-size: 12px;
+  }
+
+  .placeholderImage::before {
+    top: 25%;
+    left: 25%;
+    right: 25%;
+    bottom: 25%;
+    border-width: 1px;
+  }
+}

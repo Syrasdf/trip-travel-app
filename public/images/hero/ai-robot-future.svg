@@ -1,0 +1,17 @@
+<svg width="1200" height="240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg3)"/>
+  <text x="600" y="100" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="white">AI未来</text>
+  <text x="600" y="140" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="white" opacity="0.9">科技改变旅行，AI引领未来出行方式</text>
+  <circle cx="500" cy="120" r="25" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2"/>
+  <circle cx="505" cy="115" r="3" fill="white"/>
+  <circle cx="495" cy="115" r="3" fill="white"/>
+  <rect x="490" y="125" width="20" height="4" rx="2" fill="white"/>
+  <rect x="480" y="90" width="6" height="15" rx="3" fill="rgba(255,255,255,0.8)"/>
+  <rect x="514" y="90" width="6" height="15" rx="3" fill="rgba(255,255,255,0.8)"/>
+</svg>

@@ -1,0 +1,187 @@
+.hero {
+  margin: 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.heroImg :global(img) {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+/* AI伴旅内容叠加层 */
+.slideOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+      rgba(0, 212, 170, 0.8) 0%,
+      rgba(102, 126, 234, 0.7) 50%,
+      rgba(118, 75, 162, 0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.slideContent {
+  text-align: center;
+  color: white;
+  position: relative;
+  z-index: 2;
+  max-width: 300px;
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slideTitle {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+.slideSubtitle {
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0 0 16px 0;
+  opacity: 0.95;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* AI图标样式 */
+.aiIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.aiLabel {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+    border-color: rgba(0, 212, 170, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 4px 25px rgba(0, 212, 170, 0.5);
+    border-color: rgba(0, 212, 170, 0.6);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .hero {
+    margin: 12px;
+    border-radius: 16px;
+  }
+
+  .slideOverlay {
+    padding: 16px;
+  }
+
+  .slideContent {
+    max-width: 280px;
+  }
+
+  .slideTitle {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .slideSubtitle {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .aiLabel {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    margin: 8px;
+    border-radius: 14px;
+  }
+
+  .slideOverlay {
+    padding: 12px;
+  }
+
+  .slideContent {
+    max-width: 260px;
+  }
+
+  .slideTitle {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  .slideSubtitle {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .aiLabel {
+    padding: 4px 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+/* 轮播图指示器自定义样式 */
+.hero :global(.rv-swiper__indicator) {
+  bottom: 16px !important;
+}
+
+.hero :global(.rv-swiper__indicator-dot) {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 4px !important;
+  margin: 0 4px !important;
+  transition: all 0.3s ease !important;
+}
+
+.hero :global(.rv-swiper__indicator-dot--active) {
+  width: 20px !important;
+  background-color: #00d4aa !important;
+  box-shadow: 0 2px 8px rgba(0, 212, 170, 0.4) !important;
+}

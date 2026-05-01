@@ -1,0 +1,253 @@
+.bannerContainer {
+  background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(255, 140, 0, 0.3);
+}
+
+/* 顶部标题区域 */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subtitle {
+  color: white;
+  font-size: 14px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.mainBtn {
+  background: white;
+  color: #FF8C00;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mainBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 中间优惠区域 */
+.offerSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.giftBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  margin-right: 12px;
+}
+
+.giftIcon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.giftText {
+  color: #FF8C00;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.priceSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  padding: 12px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  position: relative;
+}
+
+.currency {
+  color: #FF4444;
+  font-size: 16px;
+  font-weight: bold;
+  align-self: flex-start;
+}
+
+.price {
+  color: #FF4444;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.couponTag {
+  background: #FF8C00;
+  color: white;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+}
+
+/* 底部卡片区域 */
+.cardSection {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  height: 80px;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cardContent {
+  z-index: 2;
+  position: relative;
+}
+
+.cardText {
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.cardSubtext {
+  color: #FFD700;
+  font-size: 11px;
+  background: rgba(255, 215, 0, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.cardImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* 城市夜景背景 */
+.cityscape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+}
+
+.cityscape::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: 
+    linear-gradient(90deg, transparent 0%, rgba(255, 215, 0, 0.1) 20%, transparent 40%),
+    linear-gradient(90deg, transparent 60%, rgba(255, 140, 0, 0.1) 80%, transparent 100%);
+}
+
+.cityscape::after {
+  content: '🏙️';
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+/* 酒店建筑背景 */
+.hotelImage {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  position: relative;
+}
+
+.hotelImage::after {
+  content: '🏨';
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 24px;
+  opacity: 0.8;
+}
+
+/* 轮播指示器 */
+.indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+.indicator:hover {
+  background: rgba(255, 255, 255, 0.7);
+}

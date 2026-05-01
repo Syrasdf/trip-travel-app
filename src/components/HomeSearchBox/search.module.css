@@ -1,0 +1,145 @@
+/* 搜索区 */
+.searchWrap {
+  padding: 16px;
+  background: #ffffff;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 返回按钮 */
+.backBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: #666;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.backBtn:hover {
+  background: #f5f5f5;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 12px 16px;
+  border: none;
+  flex: 1;
+  transition: all 0.2s ease;
+}
+
+.searchBar:focus-within {
+  background: #f0f0f0;
+}
+
+.searchIpt {
+  appearance: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  flex: 1;
+  font-size: 16px;
+  background: transparent;
+  color: #333;
+  line-height: 1.4;
+}
+
+.searchIpt::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+/* 右侧搜索按钮 */
+.searchBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-size: 16px;
+  color: #999;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.searchBtn:hover {
+  background: #e5e5e5;
+}
+
+/* 搜索记录区域 */
+.searchHistory {
+  margin-top: 20px;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.sectionTitle h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+.clearBtn {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.clearBtn:hover {
+  background: #f5f5f5;
+}
+
+.historyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.historyItem {
+  background: #f8f8f8;
+  color: #666;
+  padding: 8px 12px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  line-height: 1.4;
+}
+
+.historyItem:hover {
+  background: #f0f0f0;
+}
